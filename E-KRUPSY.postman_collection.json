@@ -1,0 +1,1802 @@
+{
+  "info": {
+    "_postman_id": "f522d9c2-b8b1-409c-a0aa-72a4921062f2",
+    "name": "E-KRUPSY",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50038741",
+    "_collection_link": "https://go.postman.co/collection/50038741-f522d9c2-b8b1-409c-a0aa-72a4921062f2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Koneksi & Auth",
+      "item": [
+        {
+          "name": "GET Cek Koneksi Supabase",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Berhasil terhubung ke Supabase\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.connected).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/supabase/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "supabase",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Register Pelanggan (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Akun pelanggan berhasil tersimpan di Supabase\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message).to.include(\"berhasil\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_lengkap\": \"Pelanggan Uji Postman\",\r\n  \"username\": \"uji_{{$timestamp}}\",\r\n  \"email\": \"uji_{{$timestamp}}@example.com\",\r\n  \"password\": \"password123\",\r\n  \"no_telp\": \"081234567890\",\r\n  \"alamat\": \"Jl. Uji Integrasi No. 1, Cimahi\",\r\n  \"jenis_kelamin\": \"Laki-Laki\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Register No Telp Salah (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan error nomor telepon angka muncu  l\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.message.toLowerCase()).to.include(\"angka\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_lengkap\": \"Pelanggan Salah Telp\",\r\n  \"username\": \"salah_telp_uji\",\r\n  \"email\": \"salah.telp@example.com\",\r\n  \"password\": \"password123\",\r\n  \"no_telp\": \"0812ABCD90\",\r\n  \"alamat\": \"Jl. Uji No. 1\",\r\n  \"jenis_kelamin\": \"Laki-Laki\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Cek Sesi Tanpa Login (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 401 Unauthorized saat belum login\", () => {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"authenticated bernilai false\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.authenticated).to.eql(false);\r",
+                  "    pm.expect(res.user).to.eql(null);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OST Login Password Salah (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 401 Unauthorized\", () => {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan password salah muncul\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.message.toLowerCase()).to.include(\"salah\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usernameOrEmail\": \"owner\",\r\n  \"password\": \"salahpassword\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login Owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Login owner berhasil & cookie ekrupsy_session tersimpan\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.user.role).to.eql(\"owner\");\r",
+                  "    pm.expect(pm.cookies.has(\"ekrupsy_session\")).to.eql(true);\r",
+                  "    pm.collectionVariables.set(\"idUserOwner\", res.user.id_user);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usernameOrEmail\": \"owner\",\r\n  \"password\": \"owner123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Cek Sesi Setelah Login (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK saat sudah login\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Sesi user aktif terbaca\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.authenticated).to.eql(true);\r",
+                  "    pm.expect(res.user.role).to.eql(\"owner\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Katalog Produk",
+      "item": [
+        {
+          "name": "POST Tambah Produk Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Produk tersimpan & sinkron 50 Kg bahan mentah\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data).to.have.property(\"id_produk\");\r",
+                  "    pm.expect(Number(res.data.stok)).to.eql(10);\r",
+                  "    pm.expect(res.message).to.include(\"50 Kg\");\r",
+                  "\r",
+                  "    pm.collectionVariables.set(\"idProdukUji\", res.data.id_produk);\r",
+                  "    pm.collectionVariables.set(\"namaProdukUji\", res.data.nama_produk);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_produk\": \"Kerupuk Uji Postman {{$timestamp}}\",\r\n  \"satuan\": \"Bal\",\r\n  \"harga\": 100000,\r\n  \"stok\": 10,\r\n  \"deskripsi\": \"Produk uji integrasi Postman\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Daftar Semua Produk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Produk uji tampil di katalog\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data).to.be.an(\"array\");\r",
+                  "    const targetId = Number(pm.collectionVariables.get(\"idProdukUji\"));\r",
+                  "    const found = res.data.find(p => Number(p.id_produk) === targetId);\r",
+                  "    pm.expect(found).to.not.be.undefined;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Edit Produk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deskripsi produk berhasil diperbarui\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data.deskripsi).to.include(\"PATCH Postman\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"edit\",\r\n  \"id_produk\": {{idProdukUji}},\r\n  \"nama_produk\": \"{{namaProdukUji}}\",\r\n  \"satuan\": \"Bal\",\r\n  \"harga\": 100000,\r\n  \"deskripsi\": \"Sudah diedit via PATCH Postman\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Restock Produk (+2 Bal)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Stok produk menjadi 12 Bal & sinkron +10 Kg mentah\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(Number(res.data.stok)).to.eql(12);\r",
+                  "    pm.expect(res.message).to.include(\"+10 Kg\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_produk\": {{idProdukUji}},\r\n  \"additional_stok\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OST Produk Tanpa Parameter Wajib (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error validasi nama_produk muncul\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.errors).to.have.property(\"nama_produk\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"satuan\": \"Bal\",\r\n  \"stok\": 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Produk Tipe Data Salah (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error tipe data harga & stok terdeteksi\", () => {\r",
+                  "    const e = pm.response.json().errors;\r",
+                  "    pm.expect(e).to.have.property(\"harga\");\r",
+                  "    pm.expect(e).to.have.property(\"stok\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_produk\": \"Kerupuk Salah Tipe\",\r\n  \"satuan\": \"Bal\",\r\n  \"harga\": \"seratus ribu\",\r\n  \"stok\": 2.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Produk Tanpa ID (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 saat ID tidak dikirim\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan ID wajib muncul\", () => {\r",
+                  "    pm.expect(pm.response.json().message).to.include(\"wajib\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Stok Bahan",
+      "item": [
+        {
+          "name": "POST Tambah Stok Bahan (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Stok bahan berhasil ditambahkan\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data).to.have.property(\"id_stok\");\r",
+                  "    pm.collectionVariables.set(\"idStokUji\", res.data.id_stok);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_bahan\": \"Bumbu Uji Postman {{$timestamp}}\",\r\n  \"kategori\": \"Bumbu\",\r\n  \"satuan\": \"Kg\",\r\n  \"jumlah\": 5,\r\n  \"role\": \"owner\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/stok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Daftar Stok Bahan (Bebas Minyak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Data stok tampil & tidak ada minyak goreng\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.data).to.be.an(\"array\");\r",
+                  "    const adaMinyak = res.data.some(s => String(s.nama_bahan).toLowerCase().includes(\"minyak\"));\r",
+                  "    pm.expect(adaMinyak).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Edit Stok Bahan (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Jumlah stok bahan berubah menjadi 8\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(Number(res.data.jumlah)).to.eql(8);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_stok\": {{idStokUji}},\r\n  \"jumlah\": 8,\r\n  \"role\": \"owner\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/stok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Stok Bukan Role Owner (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 403 Forbidden\", () => {\r",
+                  "    pm.response.to.have.status(403);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan akses ditolak muncul\", () => {\r",
+                  "    pm.expect(pm.response.json().message.toLowerCase()).to.include(\"ditolak\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_bahan\": \"Plastik Uji Pelanggan\",\r\n  \"kategori\": \"Plastik\",\r\n  \"satuan\": \"Pack\",\r\n  \"jumlah\": 2,\r\n  \"role\": \"pelanggan\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/stok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Stok Minyak Diblokir (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan blokir minyak goreng muncul\", () => {\r",
+                  "    pm.expect(pm.response.json().message.toLowerCase()).to.include(\"minyak\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_bahan\": \"Minyak Goreng Sawit\",\r\n  \"kategori\": \"Bumbu\",\r\n  \"satuan\": \"Kg\",\r\n  \"jumlah\": 10,\r\n  \"role\": \"owner\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/stok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Hapus Stok Bahan Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Item stok uji berhasil dihapus\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message).to.include(\"berhasil dihapus\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stok?id_stok={{idStokUji}}&role=owner",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stok"
+              ],
+              "query": [
+                {
+                  "key": "id_stok",
+                  "value": "{{idStokUji}}"
+                },
+                {
+                  "key": "role",
+                  "value": "owner"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Pesanan & Pembayaran",
+      "item": [
+        {
+          "name": "GET Ambil ID Pelanggan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ID pelanggan asli ditemukan & disimpan\", () => {\r",
+                  "    const list = pm.response.json().data.pelangganList;\r",
+                  "    pm.expect(list.length).to.be.above(0);\r",
+                  "    pm.collectionVariables.set(\"idPelanggan\", list[0].id_pelanggan);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/laporan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "laporan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Buat Pesanan Single (Cek Pricing)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Total harga 348000 & varian dinormalkan\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data.varian_rasa).to.eql(\"Balado Manis Pedas\");\r",
+                  "    pm.expect(Number(res.data.total_harga)).to.eql(348000);\r",
+                  "    pm.collectionVariables.set(\"idPesananSingle\", res.data.id_pesanan);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_pelanggan\": {{idPelanggan}},\r\n  \"id_produk\": {{idProdukUji}},\r\n  \"jumlah\": 2,\r\n  \"varian_rasa\": \"Balado\",\r\n  \"ukuran_plastik\": \"1/2 kg\",\r\n  \"metode_pembayaran\": \"tunai\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Daftar Pesanan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesanan uji tampil pada daftar pesanan\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    const targetId = Number(pm.collectionVariables.get(\"idPesananSingle\"));\r",
+                  "    const found = res.data.find(o => Number(o.id_pesanan) === targetId);\r",
+                  "    pm.expect(found).to.not.be.undefined;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Checkout Keranjang Multi-Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Checkout batch berhasil & total 344000\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.isBatch).to.eql(true);\r",
+                  "    pm.expect(Number(res.totalAmount)).to.eql(344000);\r",
+                  "    pm.collectionVariables.set(\"idPesananBatch\", res.data.id_pesanan);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_pelanggan\": {{idPelanggan}},\r\n  \"metode_pembayaran\": \"qris\",\r\n  \"items\": [\r\n    {\r\n      \"id_produk\": {{idProdukUji}},\r\n      \"jumlah\": 1,\r\n      \"varian_rasa\": \"Balado\",\r\n      \"ukuran_plastik\": \"1/2 kg\"\r\n    },\r\n    {\r\n      \"id_produk\": {{idProdukUji}},\r\n      \"jumlah\": 1,\r\n      \"varian_rasa\": \"Keju\",\r\n      \"ukuran_plastik\": \"12x25 kg\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Pesanan Jumlah 0 (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error validasi jumlah muncul\", () => {\r",
+                  "    pm.expect(pm.response.json().errors).to.have.property(\"jumlah\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_pelanggan\": {{idPelanggan}},\r\n  \"id_produk\": {{idProdukUji}},\r\n  \"jumlah\": 0,\r\n  \"varian_rasa\": \"Balado\",\r\n  \"ukuran_plastik\": \"1/2 kg\",\r\n  \"metode_pembayaran\": \"tunai\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Bayar QRIS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pembayaran QRIS berhasil\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message).to.include(\"QRIS\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"pay_qris\",\r\n  \"amount\": 348000,\r\n  \"customer_name\": \"Pelanggan Uji Postman\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan/{{idPesananSingle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan",
+                "{{idPesananSingle}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Upload Bukti Transfer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Bukti transfer berhasil dikirim\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message.toLowerCase()).to.include(\"bukti transfer\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"upload_transfer\",\r\n  \"bukti_transfer\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\",\r\n  \"bank_tujuan\": \"Bank BCA (7405136830 a/n Anita Nurhayati)\",\r\n  \"catatan\": \"Uji upload bukti transfer via Postman\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan/{{idPesananSingle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan",
+                "{{idPesananSingle}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Konfirmasi Lunas Owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pembayaran resmi menjadi Lunas\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message.toLowerCase()).to.include(\"lunas\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"confirm_payment\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan/{{idPesananSingle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan",
+                "{{idPesananSingle}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Batalkan Pesanan Batch (Refund Stok)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesanan dibatalkan & seluruh stok kembali\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message).to.include(\"dibatalkan\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"cancel\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan/{{idPesananBatch}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan",
+                "{{idPesananBatch}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Pesanan Aksi Tidak Valid (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pesan aksi tidak valid muncul\", () => {\r",
+                  "    pm.expect(pm.response.json().message.toLowerCase()).to.include(\"tidak valid\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"action\": \"aksi_tidak_valid\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pesanan/{{idPesananSingle}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pesanan",
+                "{{idPesananSingle}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Produksi & Verifikasi QC",
+      "item": [
+        {
+          "name": "GET Antrean Produksi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Antrean produksi pesanan uji tersedia\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    const targetId = Number(pm.collectionVariables.get(\"idPesananSingle\"));\r",
+                  "    const item = res.data.find(p => Number(p.id_pesanan) === targetId);\r",
+                  "    pm.expect(item).to.not.be.undefined;\r",
+                  "    pm.collectionVariables.set(\"idProduksiUji\", item.id_produksi);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produksi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produksi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Update Status Produksi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status produksi berubah menjadi diproses\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data.status_produksi).to.eql(\"diproses\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_produksi\": {{idProduksiUji}},\r\n  \"next_status\": \"diproses\"\r\n} ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produksi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produksi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Kirim Hasil Verifikasi QC",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Hasil verifikasi QC tersimpan\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.data.status).to.eql(\"Lolos Verifikasi\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_produksi\": {{idProduksiUji}},\r\n  \"id_user\": 2,\r\n  \"status\": \"Lolos Verifikasi\",\r\n  \"keterangan\": \"Kerenyahan dan kemasan sesuai standar QC (uji Postman).\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/verifikasi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifikasi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Verifikasi QC Status Tidak Valid (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error domain status & keterangan kosong muncul\", () => {\r",
+                  "    const e = pm.response.json().errors;\r",
+                  "    pm.expect(e).to.have.property(\"status\");\r",
+                  "    pm.expect(e).to.have.property(\"keterangan\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id_produksi\": 1,\r\n  \"id_user\": 2,\r\n  \"status\": \"Ngawur\",\r\n  \"keterangan\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/verifikasi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifikasi"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Laporan & Penutup",
+      "item": [
+        {
+          "name": "GET Laporan & Chart Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Ringkasan keuangan & 4 periode grafik lengkap\", () => {\r",
+                  "    const d = pm.response.json().data;\r",
+                  "    pm.expect(d).to.have.property(\"totalOmset\");\r",
+                  "    pm.expect(d).to.have.property(\"totalKasMasuk\");\r",
+                  "    pm.expect(d).to.have.property(\"totalPiutang\");\r",
+                  "    pm.expect(d.chartData.harian).to.have.lengthOf(7);\r",
+                  "    pm.expect(d.chartData.mingguan).to.have.lengthOf(5);\r",
+                  "    pm.expect(d.chartData.bulanan).to.have.lengthOf(12);\r",
+                  "    pm.expect(d.chartData.tahunan).to.have.lengthOf(4);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/laporan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "laporan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Hapus Produk Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Produk uji berhasil dihapus\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message).to.include(\"berhasil dihapus\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk?id={{idProdukUji}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{idProdukUji}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status 200 OK\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Logout berhasil\", () => {\r",
+                  "    const res = pm.response.json();\r",
+                  "    pm.expect(res.success).to.eql(true);\r",
+                  "    pm.expect(res.message.toLowerCase()).to.include(\"logout\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "idUserOwner",
+      "value": ""
+    },
+    {
+      "key": "idProdukUji",
+      "value": ""
+    },
+    {
+      "key": "namaProdukUji",
+      "value": ""
+    },
+    {
+      "key": "idStokUji",
+      "value": ""
+    },
+    {
+      "key": "idPelanggan",
+      "value": ""
+    },
+    {
+      "key": "idPesananSingle",
+      "value": ""
+    },
+    {
+      "key": "idPesananBatch",
+      "value": ""
+    },
+    {
+      "key": "idProduksiUji",
+      "value": ""
+    }
+  ]
+}
